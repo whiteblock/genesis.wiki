@@ -122,6 +122,7 @@ curl -X UPDATE http://localhost:8000/servers/5 -d \
 
 ## POST /testnets/
 Add and deploy a new testnet
+Will return immediately with success, unless there is a JSON parsing error or there is already a build in progress. See `GET /status/build/{id}` for how to get the current build progress and to check for build errors. 
 
 ### BODY
 ```
