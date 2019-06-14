@@ -55,4 +55,21 @@ call does not need to ever complete.
 The helpers function `helpers.AllNodeExecCon` can be used to quickly execute a command on every node. 
 The given function is provided with the arguments `client ssh.Client, server *db.Server, node ssh.Node` and can return 
 an error, which will be correctly propogaed outwards and to any polling users. The client argument provides the interface on which
-you execute commands. The server argument provides details about the server which the node resides on, you will rarely need this. The node argument provides details about the node for which the call of the function corresponds to. 
+you execute commands. The server argument provides details about the server which the node resides on, you will rarely need this. The node argument provides details about the node for which the call of the function corresponds to.
+
+# Suggested info to expose
+These steps are optional, but highly recommended. All information is exposed by using the `SetExt` 
+function call provided by `tn.BuildState`. 
+* RPC port under the key "port"
+* List of created accounts under the key "accounts"
+* Key pairs of the accounts using the account's address as the key for each pair.
+
+# Retrieving your configuration template
+The best way to read your configuration template is with the 
+dat, err := helpers.GetBlockchainConfig("rchain", node, "rchain.conf.mustache", &tn.CombinedDetails)
+	if err != nil {
+		return nil, util.LogError(err)
+	}
+
+# Non-uniform configuration files
+The CreateConfigs family of functions can be used for cases where you would like to generate a different configuration file for each node based on the given information about that node. The byte array the given functor returns will be writen to the proper place on the node. No action will be taken if the byte array is nil. This can be useful if you wish to exclude certain nodes. 
