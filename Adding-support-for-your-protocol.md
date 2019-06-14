@@ -54,10 +54,9 @@ var conf *util.Config = util.GetConfig()
 const blockchain = "YOUR_PROTOCOL"
 
 func init() {
-	conf 
 	registrar.RegisterBuild(blockchain, build)
 	registrar.RegisterAddNodes(blockchain, add)
-	registrar.RegisterServices(blockchain, GetServices)
+	registrar.RegisterServices(blockchain,func() []helpers.Service { return nil })
 	registrar.RegisterDefaults(blockchain, helpers.DefaultGetDefaultsFn(blockchain))
 	registrar.RegisterParams(blockchain, helpers.DefaultGetParamsFn(blockchain))
 }
@@ -68,7 +67,6 @@ func build(tn *testnet.TestNet) error {
 	/**
 	 * TODO implement adding nodes to the network
 	 */
-	
 	return err
 }
 
