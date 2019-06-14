@@ -15,7 +15,8 @@ then you would include `["validators","int"]` in the JSON array. The currently s
 ## c. Define the defaults.
 Create a file called `defaults.json` and place it in the directory you created inside of `./resources`. Inside of this file, you will define the default values for the parameters defined in part b. You do not need to define them inside of here, however, it is highly recommended. If you do not know which parameters you will need for your library, you maybe just leave the paramters empty, by writing only `{}` to the file. The format for this file is simply a JSON object which maps the parameters to their default value. For example, if you wanted to define the default value for validators as 1, you would add `"validators":1` to the JSON object. 
 
-## d. Create the library. Here is a template to get you start, replace YOUR_PROTOCOL with the name of the protocol you are implementing
+## d. Create the library. 
+Here is a template to get you start, replace YOUR_PROTOCOL with the name of the protocol you are implementing
 
 ```golang
 /*
