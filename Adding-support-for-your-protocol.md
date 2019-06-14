@@ -1,28 +1,27 @@
 
-# 1. Creating a compatible docker image.
-In order to have a fully functional library which is compatible with the Genesis platform. You must first create a docker image.
-Be sure to include the following debian dependencies inside the docker image : `iperf3 openssh-server iputils-ping vim tmux software-properties-common`. 
-Smaller docker images are always better than larger ones, as downloading large images can slow down the initial build time for some users. 
-For more information about docker, click [here](https://docs.docker.com/). 
+# 1. Creating a compatible docker image
+The first step to have a fully functional library which is compatible with the Genesis platform is creating a docker image.
+Be sure to include the following Debian dependencies inside the docker image : `iperf3 openssh-server iputils-ping vim tmux software-properties-common`. 
+Keep in mind that smaller docker images are always better than larger ones, as downloading large images can slow down the initial build time for some users. 
+More information about [Docker](https://docs.docker.com/). 
 
-# 2. Ensuring your image is available by default.
-Create a pull request against the [Whiteblock dockerfile repository](https://github.com/whiteblock/dockerfiles) which contains your dockerfile.
+# 2. Ensure the availability of your image by default
+Create a pull request against the [Whiteblock dockerfile repository](https://github.com/whiteblock/dockerfiles) which contains your Dockerfile.
 
-# 3. Create the library in Genesis 
-## a. Create the directories:
+# 3. Create the library in Genesis
+## a. Create the directories
 Create a directory in the `./protocols` directory and in the `./resources` named after the protocol you wish to implement.
 
-## b. Define the parameters: 
-Create a file called `params.json` and place it in the directory you created inside of `./resources`. Inside of this file, you will define the custom parameters which will be used by your protocol library. If you do not know which parameters you will need for your library, you maybe just leave the paramters empty, by writing only `[]` to the file. 
-Parameters are formated as a multi-dimensional array, the subarray will always consist of two elements : the name of the parameter and the type of the parameter. So, for instant, you would like for the number of validators to be configured, 
-then you would include `["validators","int"]` in the JSON array. The currently supported types are : "int","string","[]string", and "bool". 
+## b. Define the parameters
+Create a file called `params.json` in the new directory that is created inside of `./resources`. Inside of this file, Define the custom parameters which will be used by your protocol library. If you do not know which parameters you will need for your library, leave the paramters empty, by writing only `[]` to the file. 
+Parameters are formatted as a multi-dimensional array, the subarray will always consist of two elements : the name of the parameter and the type of the parameter. For instance, to configure the number of validators, include `["validators","int"]` in the JSON array. The currently supported types are : "int","string","[]string", and "bool". 
 
-## c. Define the default parameters:
+## c. Define the default parameters
 Create a file called `defaults.json` and place it in the directory you created inside of `./resources`. 
 Inside of this file, set the default values for the parameters in part b. It is highly recommended to define these default parameters even though it is not required. If you are not sure which parameters you will need for your library, leave the parameters empty by writing only `{}` to the file. 
 The format for this file is simply a JSON object which maps the parameters to their default value. For example, if you wanted to define the default value for validators as 1, you would add `"validators":1` to the JSON object. 
 
-## d. Create the library:
+## d. Create the library
 Here is a template to get you start, replace YOUR_PROTOCOL with the name of the protocol you are implementing
 
 ```golang
@@ -87,9 +86,9 @@ func add(tn *testnet.TestNet) error {
 
 ```
 
-## e. Define the build process:
+## e. Define the build process
 Define your Genesis ceremony in code! For further instruction, 
 go [here](https://github.com/whiteblock/genesis/wiki/Define-the-build-process).
 
-## f. Ensure your library is compiled:
+## f. Ensure your library is compiled
 Import the Github path to your library in the manager/manager.go file, as a side effect only library.
