@@ -81,7 +81,9 @@ func add(tn *testnet.TestNet) error {
 
 ```
 
-## e. Define the build process.
+## e. Define the build process. 
+Define your genesis ceremony in code! For further instruction, 
+go [here](https://github.com/whiteblock/genesis/wiki/Define-the-build-process).
 
 ## f. Ensure your library is compiled'
 Import the github path to your library in the manager/manager.go file, as a side effect only library.
