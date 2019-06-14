@@ -64,12 +64,9 @@ function call provided by `tn.BuildState`.
 * List of created accounts under the key "accounts"
 * Key pairs of the accounts using the account's address as the key for each pair.
 
-# Retrieving your configuration template
-The best way to read your configuration template is with the 
-dat, err := helpers.GetBlockchainConfig("rchain", node, "rchain.conf.mustache", &tn.CombinedDetails)
-	if err != nil {
-		return nil, util.LogError(err)
-	}
+# Retrieving your configuration file/template
+The best way to read your configuration template is with the `helpersGetBlockchainConfig` function. Using this functions to retrieve the file will allow for users to provide their own override of the config file or template file. Which is very useful. Avoid trying to read from
+any resource file directly, as this may cause your library to break in the future. If you wish to prevent users from being able to override the resource, you may use the `helpers.GetStaticBlockchainConfig` function instead, however, the use cases for this are fairly rare.
 
 # Non-uniform configuration files
 The CreateConfigs family of functions can be used for cases where you would like to generate a different configuration file for each node based on the given information about that node. The byte array the given functor returns will be writen to the proper place on the node. No action will be taken if the byte array is nil. This can be useful if you wish to exclude certain nodes. 
