@@ -26,6 +26,8 @@ Provides some more extra information and functionality.
 
 * If you must ignore an error from a command, leave a comment explaining why. (Otherwise it will look like an error)
 
+* Use as many helper functions as possible. 
+
 
 # DO NOTs 
 * Write to a file, outside of the functions provided by `BuildState`. 
